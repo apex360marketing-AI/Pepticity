@@ -1,0 +1,195 @@
+/* The approved REFER A FRIEND / K25 button is the ONE website control material.
+   Compact, icon and rich choices change only sizing/layout; they share the same
+   chrome, clear glass, typography, edge animation and physical hover response. */
+@property --k25a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root {
+  --pep-button-glass: radial-gradient(60% 90% at 50% 50%, rgba(var(--pep-light-rgb), 0), transparent 72%), linear-gradient(160deg, rgba(var(--pep-beam-rgb), .07), rgba(var(--pep-beam-rgb), .012));
+  --pep-button-glass-on: radial-gradient(60% 90% at 50% 60%, rgba(var(--pep-light-rgb), .34), transparent 72%), linear-gradient(160deg, rgba(var(--pep-beam-rgb), .1), rgba(var(--pep-beam-rgb), .02));
+  --pep-button-lettering: linear-gradient(180deg, #ffffff 14%, #d3dae2 44%, #59616c 53%, #aab7c5 72%, #eef3f8 100%);
+  --pep-button-shadow: drop-shadow(0 0 .6px var(--pep-beam)) drop-shadow(0 8px 10px rgba(0, 0, 0, .55));
+  --pep-button-shadow-on: drop-shadow(0 0 .8px var(--pep-beam)) drop-shadow(0 0 7px rgba(var(--pep-light-rgb), .8)) drop-shadow(0 18px 18px rgba(0, 0, 0, .62));
+  --pep-button-lift: perspective(700px) translate3d(0, -6px, 34px) scale(1.07);
+}
+:where(.pep-k25, [data-pep-button]) { position: relative; }
+html body :is(.pep-k25, [data-pep-button]) {
+  --kc: 13px;
+  isolation: isolate;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--pep-button-height, 56px) !important;
+  min-width: 44px;
+  padding: var(--pep-button-padding, 10px 30px) !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  font-family: var(--pep-font-display) !important;
+  font-weight: 400 !important;
+  font-size: clamp(14px, 1.15vw, 17px) !important;
+  line-height: 1.2;
+  letter-spacing: .16em !important;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-align: center;
+  color: var(--pep-plat-4);
+  filter: var(--pep-button-shadow) !important;
+  transition: transform .36s var(--pep-ease), filter .36s ease !important;
+}
+html body :is(.pep-k25, [data-pep-button])::before,
+html body :is(.pep-k25, [data-pep-button])::after {
+  all: unset !important;
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
+html body :is(.pep-k25, [data-pep-button])::before {
+  --pep-button-edge: conic-gradient(from var(--k25a), #5a616c, #0a0c0f 12%, #262b33 30%, #6b7380 50%, #0a0c0f 62%, #262b33 80%, #5a616c);
+  --pep-button-edge-on: conic-gradient(from var(--k25a), #5a616c, #0a0c0f 10%, var(--pep-light) 22%, var(--pep-beam) 27%, var(--pep-light) 32%, #0a0c0f 44%, #6b7380 56%, #0a0c0f 66%, var(--pep-light) 76%, var(--pep-beam) 80%, var(--pep-light) 84%, #262b33 94%, #5a616c);
+  inset: 0 !important;
+  z-index: -1 !important;
+  clip-path: polygon(evenodd, var(--kc) 0, calc(100% - var(--kc)) 0, 100% var(--kc), 100% calc(100% - var(--kc)), calc(100% - var(--kc)) 100%, var(--kc) 100%, 0 calc(100% - var(--kc)), 0 var(--kc), var(--kc) 0, calc(var(--kc) + 4px * .414) 4px, 4px calc(var(--kc) + 4px * .414), 4px calc(100% - var(--kc) - 4px * .414), calc(var(--kc) + 4px * .414) calc(100% - 4px), calc(100% - var(--kc) - 4px * .414) calc(100% - 4px), calc(100% - 4px) calc(100% - var(--kc) - 4px * .414), calc(100% - 4px) calc(var(--kc) + 4px * .414), calc(100% - var(--kc) - 4px * .414) 4px, calc(var(--kc) + 4px * .414) 4px) !important;
+  background: var(--pep-button-edge) !important;
+}
+html body :is(.pep-k25, [data-pep-button])::after {
+  inset: 4px !important;
+  z-index: -2 !important;
+  clip-path: polygon(calc(var(--kc) - 1.7px) 0, calc(100% - calc(var(--kc) - 1.7px)) 0, 100% calc(var(--kc) - 1.7px), 100% calc(100% - calc(var(--kc) - 1.7px)), calc(100% - calc(var(--kc) - 1.7px)) 100%, calc(var(--kc) - 1.7px) 100%, 0 calc(100% - calc(var(--kc) - 1.7px)), 0 calc(var(--kc) - 1.7px)) !important;
+  background: var(--pep-button-glass) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(6px) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--pep-beam-rgb), .5) !important;
+  transition: background .3s ease !important;
+}
+html body :is(.pep-k25, [data-pep-button]) .pep-ui-label {
+  color: transparent !important;
+  background: var(--pep-button-lettering) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  filter: drop-shadow(0 1px 0 #0d1014) drop-shadow(0 2px 0 #000) drop-shadow(0 3px 3px rgba(0, 0, 0, .65)) !important;
+  text-shadow: none !important;
+  transition: transform .36s var(--pep-ease), opacity .3s ease !important;
+}
+.pep-ui-label--text { display: inline-block; }
+/* Selected controls remain distinguishable without running the hover animation. */
+html body [data-pep-button]:is([aria-pressed="true"], [aria-selected="true"], [aria-expanded="true"], [data-active], :has(> input:checked))::before {
+  background: var(--pep-button-edge-on) !important;
+}
+html body [data-pep-button]:is([aria-pressed="true"], [aria-selected="true"], [aria-expanded="true"], [data-active], :has(> input:checked))::after {
+  background: var(--pep-button-glass-on) !important;
+}
+@media (hover: hover) {
+  html body :is(.pep-k25, [data-pep-button]):hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: var(--pep-button-lift) !important;
+    filter: var(--pep-button-shadow-on) !important;
+  }
+  html body :is(.pep-k25, [data-pep-button]):hover:not(:disabled):not([aria-disabled="true"])::before {
+    background: var(--pep-button-edge-on) !important;
+    animation: pep-k25-run 2.6s linear infinite !important;
+  }
+  html body :is(.pep-k25, [data-pep-button]):hover:not(:disabled):not([aria-disabled="true"])::after {
+    background: var(--pep-button-glass-on) !important;
+  }
+  html body :is(.pep-k25, [data-pep-button]):hover:not(:disabled):not([aria-disabled="true"]) .pep-ui-label {
+    transform: scale(1.06) !important;
+  }
+}
+html body :is(.pep-k25, [data-pep-button]):active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(-1px) scale(.985) !important; }
+html body :is(.pep-k25, [data-pep-button]):is(:focus-visible, :has(> input:focus-visible)) {
+  outline: 0 !important;
+  filter: drop-shadow(0 0 .8px var(--pep-beam)) drop-shadow(0 0 8px var(--pep-beam)) drop-shadow(0 8px 10px rgba(0, 0, 0, .55)) !important;
+}
+html body :is(.pep-k25, [data-pep-button]):is(:focus-visible, :has(> input:focus-visible))::before { background: var(--pep-button-edge-on) !important; }
+html body :is(.pep-k25, [data-pep-button]):is(:disabled, [aria-disabled="true"], :has(> input:disabled)) { opacity: .5 !important; cursor: default; }
+html body :is(.pep-k25, [data-pep-button])[hidden] { display: none !important; }
+html body :is(.pep-k25, [data-pep-button]) [hidden] { display: none !important; }
+@keyframes pep-k25-run { to { --k25a: 360deg; } }
+
+/* Only geometry differs: the material and all interaction effects above stay shared. */
+html body [data-pep-button-size="compact"] { --pep-button-height: 44px; --pep-button-padding: 8px 14px; font-size: 14px !important; }
+html body [data-pep-button-size="icon"] {
+  --pep-button-height: 48px; --pep-button-padding: 10px;
+  width: 48px !important; min-width: 48px !important; height: 48px !important;
+}
+html body [data-pep-button-rich] { --pep-button-padding: 16px 18px; text-align: left; }
+html body [data-pep-button].pep-shelf-slat { --pep-button-height: 78px; }
+html body [data-pep-button].pep-shelf-size { --pep-button-height: 66px; --pep-button-padding: 8px 14px; }
+html body [data-pep-button].pep-lineup-item-btn { --pep-button-height: 96px; align-items: stretch; justify-content: space-between; }
+html body [data-pep-button-layout="grid"] { display: grid !important; }
+html body [data-pep-button-layout="flex"] { display: flex !important; }
+html body [data-pep-button-layout="block"] { display: block !important; }
+html body [data-pep-button].pep-header-key { --pep-button-padding: 8px 12px; }
+html body [data-pep-button].pep-fr-choice { --pep-button-height: 48px; --pep-button-padding: 9px 10px; width: 100%; }
+html body [data-pep-button].pep-fr-choice > .pep-ui-label {
+  min-height: 0; padding: 0; font: inherit; letter-spacing: inherit;
+  clip-path: none; box-shadow: none; white-space: normal;
+}
+html body [data-pep-button-size="compact"] > .pep-ui-label { font-size: 14px; }
+html body [data-pep-button].pep-fr-choice > .pep-ui-label::before { content: none; }
+html body [data-pep-button] > input[type="radio"] { z-index: 1; }
+/* Founder actions and experience choices use the SAME visible control profile.
+   Their widths follow the form grid; height, type and label plane do not vary.
+   Keep all chrome/glass/hover surfaces in the shared K25 rules above. */
+html body #founder-card [data-pep-button-size="founder"] {
+  --pep-button-height: 48px;
+  --pep-button-padding: 9px 10px;
+  box-sizing: border-box;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  transform: none;
+}
+html body #founder-card [data-pep-button-size="founder"] > .pep-ui-label {
+  position: relative;
+  z-index: 1;
+  isolation: auto;
+  display: inline-block;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: inherit !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  white-space: normal;
+  transform: scale(1);
+  pointer-events: none;
+}
+html body #founder-card [data-pep-button-size="founder"] > .pep-ui-label::before,
+html body #founder-card [data-pep-button-size="founder"] > .pep-ui-label::after {
+  content: none !important;
+}
+/* Previously pseudo-drawn functional symbols now have their own layer. */
+.pep-ui-symbol { position: relative; display: block; width: 14px; height: 14px; flex: none; pointer-events: none; }
+.pep-ui-symbol::before, .pep-ui-symbol::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: #e6e9ed; box-shadow: 0 1px 1px #000; }
+.pep-ui-symbol[data-symbol="minus"]::after { display: none; }
+.pep-ui-symbol[data-symbol="plus"]::after, .pep-ui-symbol[data-symbol="close"]::after { transform: rotate(90deg); }
+.pep-ui-symbol[data-symbol="close"] { transform: rotate(45deg); }
+/* Remove only the legacy second rim outside menu controls, never the menu frame. */
+.pep-header-kwrap:has(> [data-pep-button])::before { content: none !important; }
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  html body :is(.pep-k25, [data-pep-button])::after { background-color: rgba(14, 18, 24, .9) !important; }
+}
+@media (max-width: 520px) {
+  html body :is(.pep-k25, [data-pep-button]) { --pep-button-padding: 10px 18px; }
+  html body [data-pep-button-size="compact"] { --pep-button-padding: 8px 12px; }
+  html body [data-pep-button-size="icon"] { --pep-button-padding: 10px; }
+  html body [data-pep-button].pep-fr-choice { --pep-button-padding: 9px 7px; }
+  html body #founder-card [data-pep-button-size="founder"] { --pep-button-padding: 9px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.pep-k25, [data-pep-button]),
+  html body :is(.pep-k25, [data-pep-button]) .pep-ui-label { transition: none !important; }
+  html body :is(.pep-k25, [data-pep-button]):is(:hover, :active),
+  html body :is(.pep-k25, [data-pep-button]):hover .pep-ui-label { transform: none !important; }
+  html body :is(.pep-k25, [data-pep-button])::before { animation: none !important; }
+}
