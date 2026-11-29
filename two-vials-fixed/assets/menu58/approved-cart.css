@@ -1,0 +1,138 @@
+/* The cart stays in v25's modal layer. The rail and this layer share viewport
+   geometry so the floating panel also opens in place after the page scrolls. */
+.pep-cart-layer {
+  --cart-rail-height: clamp(64px, 6.55vw, 88px);
+  --cart-top: calc(8px + var(--cart-rail-height) + 2px);
+  --cart-right: max(12px, (100% - 1270px) / 2, env(safe-area-inset-right));
+  --cart-bottom: max(12px, env(safe-area-inset-bottom));
+  --cart-cut: 21px;
+  --cart-inset: clamp(20px, 2.7vw, 36px);
+}
+
+.pep-cart-dim {
+  background: linear-gradient(to bottom, rgba(4, 6, 9, .05) 0 var(--cart-top),
+                              rgba(4, 6, 9, .67) calc(var(--cart-top) + 58px));
+}
+
+.pep-cart-drawer {
+  inset: var(--cart-top) var(--cart-right) auto auto;
+  width: min(554px, calc(100% - var(--cart-right) - max(12px, env(safe-area-inset-left))));
+  height: auto;
+  max-height: calc(100% - var(--cart-top) - var(--cart-bottom));
+  max-height: calc(100dvh - var(--cart-top) - var(--cart-bottom));
+  isolation: isolate;
+  clip-path: polygon(var(--cart-cut) 0, calc(100% - var(--cart-cut)) 0,
+    100% var(--cart-cut), 100% calc(100% - var(--cart-cut)),
+    calc(100% - var(--cart-cut)) 100%, var(--cart-cut) 100%,
+    0 calc(100% - var(--cart-cut)), 0 var(--cart-cut));
+  background:
+    radial-gradient(ellipse at 44% 0, rgba(166, 193, 209, .18), transparent 69%),
+    linear-gradient(125deg, rgba(39, 53, 63, .95), rgba(19, 30, 38, .95) 55%, rgba(32, 46, 57, .96));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  transform: translateY(-9px);
+  transition: opacity .22s ease, transform .3s var(--pep-ease);
+}
+
+[data-module="cart"][data-open] .pep-cart-drawer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Only the smooth metal perimeter comes from #3. Nine-slicing holds the
+   corner facets at their original size as the cart's actual contents change. */
+.pep-cart-drawer::before {
+  inset: 0;
+  z-index: 2;
+  opacity: 1;
+  background: none;
+  clip-path: none;
+  border: 30px solid transparent;
+  border-image: url("approved-cart-rim.webp") 30 / 30px stretch;
+}
+
+.pep-cart-drawer::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 6px;
+  left: 20%;
+  width: 60%;
+  height: 45px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 37% 3px at 50% 1px, rgba(var(--pep-beam-rgb), .98), transparent),
+    radial-gradient(ellipse 48% 17px at 50% 1px, rgba(var(--pep-light-rgb), .98) 4%, rgba(var(--pep-light-rgb), .62) 44%, transparent),
+    radial-gradient(ellipse 50% 100% at 50% 0, rgba(var(--pep-light-rgb), .54), transparent 90%);
+}
+
+.pep-cart-head {
+  z-index: 1;
+  padding: 21px var(--cart-inset) 8px;
+}
+
+.pep-cart-title {
+  font-size: clamp(21px, 2vw, 27px);
+}
+
+.pep-cart-scroll {
+  padding: 5px var(--cart-inset) 25px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.pep-cart-empty { padding: 12px 0 3px; }
+.pep-cart-empty-line { margin-bottom: 19px; font-size: clamp(18px, 2vw, 23px); }
+
+.pep-cart-line {
+  position: relative;
+  padding: 12px 0 12px 52px;
+}
+
+.pep-cart-line::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -5px;
+  width: 51px;
+  height: 70px;
+  background: url("../vial-front-clear.webp") center / contain no-repeat;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+.pep-cart-line, .pep-cart-sum-line, .pep-cart-totals, .pep-cart-row--total {
+  border-top-color: rgba(205, 223, 236, .48);
+}
+
+.pep-cart-line-name { font-size: clamp(17px, 1.55vw, 21px); }
+.pep-cart-line-ctl { margin-top: 5px; }
+.pep-cart-totals { margin-top: 0; padding-top: 6px; }
+.pep-cart-row { padding-block: 4px; font-size: 17px; }
+.pep-cart-row--total { margin-top: 6px; padding-top: 8px; }
+.pep-cart-full .pep-cart-label:empty { margin: 0; }
+.pep-cart-plain { margin: 8px 0 14px; }
+
+/* Shared K25 controls already own the chrome, ambient edge, hover and focus. */
+.pep-cart-btn[data-checkout] { height: 64px; }
+
+@media (max-width: 1199px) {
+  .pep-cart-layer { --cart-rail-height: 62px; }
+}
+
+@media (max-width: 480px) {
+  .pep-cart-layer { --cart-inset: 18px; }
+  .pep-cart-line { padding-inline-start: 0; }
+  .pep-cart-line::before { display: none; }
+  .pep-cart-dob-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-height: 450px) {
+  .pep-cart-head { padding-block: 10px 3px; }
+  .pep-cart-scroll { padding-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pep-cart-drawer { transition: none; }
+}
