@@ -7,7 +7,7 @@
   var status = picker.querySelector('[data-pep-ambient-status]');
   if (!button) { return; }
   var root = document.documentElement;
-  var tones = ['blue', 'white', 'pink', 'purple', 'chartreuse'];
+  var tones = ['blue'];   // owner rule: ONE BLUE (#2a78ff); other tones retired 29 Nov 2026
   var colours = {
     blue: [42, 120, 255], white: [242, 249, 255], pink: [255, 74, 180],
     purple: [151, 83, 255], chartreuse: [205, 255, 0]

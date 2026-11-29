@@ -46,6 +46,6 @@
   dialog.showModal();
   timer = setTimeout(finish, 2400);
   video.muted = true;
-  video.src = "/assets/site-intro/obsidian-iris.mp4";
+  video.src = "assets/site-intro/obsidian-iris.mp4";
   video.play().catch(finish);
 })();
