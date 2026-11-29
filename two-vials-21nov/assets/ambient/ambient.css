@@ -1,0 +1,96 @@
+:root { --pep-ambient-rgb: 42, 120, 255; --pep-beam-rgb: 207, 230, 255; }
+:root[data-pep-ambient="white"] { --pep-ambient-rgb: 242, 249, 255; }
+:root[data-pep-ambient="pink"] { --pep-ambient-rgb: 255, 74, 180; }
+:root[data-pep-ambient="purple"] { --pep-ambient-rgb: 151, 83, 255; }
+:root[data-pep-ambient="chartreuse"] { --pep-ambient-rgb: 205, 255, 0; }
+
+.pep-ambient-picker {
+  position: absolute;
+  top: clamp(84px, 8vw, 126px);
+  right: clamp(14px, 4vw, 64px);
+  z-index: 24;
+  width: 48px;
+  height: 48px;
+}
+/* The light uses the same shared K25 shell and hover as REFER A FRIEND. */
+.pep-ambient-glow {
+  position: relative;
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(var(--pep-ambient-rgb));
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .9),
+              0 0 6px rgba(var(--pep-ambient-rgb), .74),
+              0 0 15px rgba(var(--pep-ambient-rgb), .35);
+  transition: background-color .4s ease, box-shadow .4s ease;
+  pointer-events: none;
+}
+.pep-ambient-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 899px) {
+  .pep-ambient-picker { top: 76px; right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pep-ambient-glow { transition: none; }
+}
+
+/* One palette for the quilt, rendered accents and masked product lighting. */
+:root[data-pep-ambient] {
+  --pep-light-rgb: var(--pep-ambient-rgb);
+  --pep-light: rgb(var(--pep-light-rgb));
+  --pep-beam-rgb: var(--pep-ambient-beam-rgb);
+  --pep-beam: rgb(var(--pep-beam-rgb));
+  --pep-guide-art-filter: url("#pep-ambient-shift");
+  --pep-uv-light-1: var(--pep-light);
+  --pep-uv-light-2: var(--pep-light);
+  --pep-uv-light-3: var(--pep-beam);
+  --pep-uv-light-4: var(--pep-beam);
+}
+.pep-hero-bottle { position: relative; cursor: default; translate: var(--pep-hero-vial-offset, 0px) 0; }
+.pep-hero-turntable {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.pep-hero-turntable-motion { display: none; }
+[data-pep-turntable-ready] .pep-hero-turntable-motion { display: block; }
+[data-pep-turntable-ready] .pep-hero-turntable-still { visibility: hidden; }
+
+/* Only blue chroma is remapped in the photographic and rendered light layers. */
+:root[data-pep-ambient] :is(
+  .pep-hero-turntable, .pep-bottle-img, .pep-logo3d-canvas, .pep-logo3d-edge,
+  .pep-fr-stage img.card, .pep-fr-stage canvas, .pep-fr-title img,
+  img[src*="assets/vials/"]
+) { filter: url("#pep-ambient-shift"); }
+
+/* The chrome rims carry a baked blue seam. Recolor just their artwork layers. */
+:root[data-pep-ambient] #join.pep-hero-card::after,
+:root[data-pep-ambient] #founder-card .pep-hooks-frame::after,
+:root[data-pep-ambient] [data-module="header"]::after,
+:root[data-pep-ambient] .pep-header-drop::after,
+:root[data-pep-ambient] .pep-fr-dialog-in::after {
+  filter: url("#pep-ambient-shift");
+}
+
+/* The approved vial holds its place while the page travels through the turn. */
+[data-pep-hero-turn] .pep-hero-row {
+  position: sticky;
+  top: var(--pep-hero-turn-top);
+}
+[data-pep-hero-turn] .pep-hero-turn-space { height: var(--pep-hero-turn-space); }
+.pep-hero-turn-stop { position: absolute; top: var(--pep-hero-turn-stop, 0px); width: 1px; height: 1px; pointer-events: none; }
+html[data-pep-scroll="touch"] [data-pep-hero-turn] .pep-hero-turn-stop {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
