@@ -193,3 +193,9 @@ html body #founder-card [data-pep-button-size="founder"] > .pep-ui-label::after 
   html body :is(.pep-k25, [data-pep-button]):hover .pep-ui-label { transform: none !important; }
   html body :is(.pep-k25, [data-pep-button])::before { animation: none !important; }
 }
+
+/* 29 Nov 2026 (audit D6): THE LINEUP's ADD TO CART keeps its label on one line inside the shape. The shared flex box above
+   put the hidden ADDED word beside the label (lineup.css stacks the two in one grid cell), so the label wrapped to 3 lines. */
+html body [data-pep-button].pep-lineup-add { display: inline-grid !important; place-items: center; --pep-button-padding: 8px 10px; letter-spacing: .08em !important; }
+/* SKIP FORWARD ran 6px past its shape */
+html body [data-pep-button].pep-lineup-skip .pep-lineup-skip-word { letter-spacing: .06em !important; margin-right: -.06em; }

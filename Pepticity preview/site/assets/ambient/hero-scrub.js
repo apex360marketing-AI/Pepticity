@@ -122,5 +122,6 @@
   document.addEventListener('visibilitychange', function () { previous = 0; schedule(); });
   reduced.addEventListener('change', load);
   measure();
-  load();
+  // 29 Nov 2026: the frame sheets wait for the page's own load, so the hero still picture (LCP) comes first
+  if (document.readyState === 'complete') { load(); } else { window.addEventListener('load', load, { once: true }); }
 })();

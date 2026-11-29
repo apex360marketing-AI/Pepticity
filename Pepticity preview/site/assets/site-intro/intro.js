@@ -9,7 +9,7 @@
 
   try {
     const seen = "pepticity-obsidian-intro-seen";
-    if (sessionStorage.getItem(seen)) return;
+    if (sessionStorage.getItem(seen) && !url.searchParams.has("intro")) return;   // ?intro replays it
     sessionStorage.setItem(seen, "1");
   } catch {}
 

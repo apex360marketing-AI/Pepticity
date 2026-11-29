@@ -25,12 +25,16 @@
   (function () {
     var KEY = 'pep_ref_v1', mine = '', from = '';
     function fresh() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '', buf = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(buf); for (var i = 0; i < 8; i++) { out += a[buf[i] % a.length]; } return out; }
-    try { mine = window.localStorage.getItem(KEY) || ''; if (!/^[A-Z2-9]{8}$/.test(mine)) { mine = fresh(); window.localStorage.setItem(KEY, mine); } } catch (e) { mine = fresh(); }
+    // 29 Nov 2026: the code is made only when the visitor opens REFER A FRIEND (refURL), never on page load
+    try { mine = window.localStorage.getItem(KEY) || ''; if (!/^[A-Z2-9]{8}$/.test(mine)) { mine = ''; } } catch (e) { mine = ''; }
     var m = /[?&]ref=([A-Za-z0-9]{6,12})(?:&|$)/.exec(window.location.search); if (m && m[1].toUpperCase() !== mine) { from = m[1].toUpperCase(); }
     window.PEPRef = { mine: mine, from: from };
     var dlg = document.getElementById('pep-fr-refer'); if (!dlg || typeof dlg.showModal !== 'function') { return; }
-    var referralURL = String(window.location.href).split('#')[0].split('?')[0] + '?ref=' + mine;
-    var url = referralURL, referral = true;
+    function refURL() {
+      if (!mine) { mine = fresh(); try { window.localStorage.setItem(KEY, mine); } catch (e) { /* this visit only */ } window.PEPRef.mine = mine; }
+      return String(window.location.href).split('#')[0].split('?')[0] + '?ref=' + mine;
+    }
+    var url = '', referral = true;
     var title = dlg.querySelector('#pep-fr-refer-h'), subtitle = dlg.querySelector('.pep-fr-dialog-sub');
     var said = dlg.querySelector('[data-refer-said]'), linkEl = dlg.querySelector('[data-refer-link]');
     if (linkEl) { linkEl.textContent = url; }
@@ -86,7 +90,7 @@
         copy(function (ok) { say(social + ' opened. ' + (ok ? 'Your referral link was copied; paste it into your post.' : 'Copy the referral link above and paste it into your post.') + (referral ? ' Posting must be verified.' : '')); });
       });
     });
-    Array.prototype.forEach.call(room.querySelectorAll('[data-refer-open]'), function (o) { o.addEventListener('click', function () { open(referralURL, true); }); });
+    Array.prototype.forEach.call(room.querySelectorAll('[data-refer-open]'), function (o) { o.addEventListener('click', function () { open(refURL(), true); }); });
     document.addEventListener('pep:share-link', function (event) { if (event.detail && event.detail.url) { open(event.detail.url, false); } });
     Array.prototype.forEach.call(dlg.querySelectorAll('[data-refer-close]'), function (c) { c.addEventListener('click', function () { dlg.close(); }); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });   // a press on the dimmed page closes it
@@ -111,12 +115,13 @@
     if (!sample) { showCard(); }
     load(function () { ein.value = name; eform.dispatchEvent(new Event('submit', { cancelable: true })); });
   }
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, moved = false;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, moved = false, movedY = 0;
   function onScreen(el) { var r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight; return r.top >= 56 && r.bottom <= h; }
   function showCard() {
     var st = document.getElementById('stage');
     if (!st || onScreen(st)) { return; }
-    moved = true; st.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    moved = true; st.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    movedY = -1; setTimeout(function () { movedY = window.scrollY; }, calm ? 0 : 700);   // 29 Nov 2026: where the page stood after the move; a visitor who scrolls since keeps the page
   }
   // when the laser has finished and the page was moved up to the card, come back down to the next step of the form
   if ('MutationObserver' in window) {
@@ -124,7 +129,7 @@
       if (!moved || root.getAttribute('data-state') !== 'done') { return; }
       moved = false;
       var next = room.querySelector('form.pep-hooks-form [data-step]:not([hidden])');
-      if (next && !onScreen(next)) { setTimeout(function () { next.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }, 900); }
+      if (next && !onScreen(next)) { setTimeout(function () { if (movedY >= 0 && Math.abs(window.scrollY - movedY) > 2) { return; } next.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }, 900); }
     }).observe(root, { attributes: true, attributeFilter: ['data-state'] });
   }
   function typed() { return nameIn ? String(nameIn.value || '').trim() : ''; }
