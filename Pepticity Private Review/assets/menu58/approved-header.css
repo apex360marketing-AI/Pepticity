@@ -1,0 +1,134 @@
+/* The guide and menu share a warm, narrow reflection across their lettering. */
+:root {
+  --pep-gold-glint-stops: transparent 45%, rgba(42, 120, 255, .36) 48%, #b4ddff 50%, rgba(42, 120, 255, .58) 51%, transparent 55%;
+  --pep-gold-glint-cycle: 3.5s;
+}
+/* Actual rail artwork from selection 3, with the lens from selection 5. */
+html body [data-module="header"] {
+  --center-panel: 31%;
+  --rail-height: clamp(64px, 6.55vw, 88px);
+  width: min(1270px, calc(100% - 24px));
+  height: 64px;
+  aspect-ratio: auto;
+  background: none;
+}
+html body [data-module="header"]::before,
+html body [data-module="header"]::after { content: none; }
+/* v25's scroll controller measures the sticky box. Size the artwork and
+   controls independently so the approved hero keeps its original stops. */
+[data-module="header"] .pep-header-row,
+[data-module="header"] .pep-selected-rail { height: var(--rail-height); }
+.pep-selected-rail {
+  display: grid;
+  grid-template-columns: 1fr var(--center-panel) 1fr;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pep-selected-rail i { background-size: 100% 100%; background-repeat: no-repeat; }
+.pep-selected-rail i:first-child { background-image: url(selected-left.webp); }
+.pep-selected-rail i:nth-child(2) { background-image: url(selected-center.webp); }
+.pep-selected-rail i:last-child { background-image: url(selected-right.webp); }
+/* Apply the existing tone matrix only over the photographed lens. */
+.pep-selected-rail i:nth-child(2) { position: relative; }
+:root[data-pep-ambient] .pep-selected-rail i:nth-child(2)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: url("#pep-ambient-shift");
+  mask-image: radial-gradient(ellipse 14% 12% at 50% 84%, black 67%, transparent 100%);
+}
+html body [data-module="header"] .pep-header-brand {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  transform: translateX(-50%);
+  width: calc(var(--center-panel) * .81);
+  height: 70%;
+  z-index: 1;
+  background: url(selected-wordmark.webp) center / contain no-repeat;
+  filter: none;
+}
+[data-module="header"] .pep-header-glow { display: none; }
+
+.pep-header-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(106deg, var(--pep-gold-glint-stops)) 100% 0 / 260% 100% no-repeat;
+  mask: url("wordmark-reflection-mask.png") center / contain no-repeat;
+  animation: pep-menu-wordmark-glint var(--pep-gold-glint-cycle) ease-in-out infinite;
+}
+@keyframes pep-menu-wordmark-glint {
+  0% { background-position: 100% 0; }
+  80%, 100% { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pep-header-brand::after { display: none; }
+}
+
+/* The photographed lens remains visible through its larger keyboard/touch target. */
+[data-module="header"] .pep-ambient-picker {
+  top: calc(var(--rail-height) * .76);
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 44px;
+  z-index: 2;
+}
+html body [data-module="header"] button.pep-ambient-light {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  transform: none !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+html body [data-module="header"] button.pep-ambient-light::before,
+html body [data-module="header"] button.pep-ambient-light::after,
+[data-module="header"] .pep-ambient-glow { display: none !important; }
+html body [data-module="header"] button.pep-ambient-light:focus-visible {
+  outline: 2px solid var(--pep-light) !important;
+  outline-offset: -6px !important;
+  border-radius: 12px !important;
+}
+@media (min-width: 1200px) {
+  [data-module="header"] .pep-header-row { display: block; padding: 0; }
+  [data-module="header"] .pep-header-nav,
+  [data-module="header"] .pep-header-keys { display: contents; }
+  [data-module="header"] .pep-header-kwrap {
+    position: absolute;
+    top: 41%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+  }
+  [data-module="header"] .pep-header-kwrap--shop { left: 11%; }
+  [data-module="header"] .pep-header-kwrap--hero { left: 25%; }
+  [data-module="header"] .pep-header-kwrap--research { left: 72%; }
+  [data-module="header"] .pep-header-kwrap--about { left: 82.5%; }
+  [data-module="header"] .pep-header-kwrap--cart { left: 93%; }
+  [data-module="header"] .pep-header-drop { top: calc(100% + 4px); }
+}
+@media (max-width: 1199px) {
+  html body [data-module="header"] {
+    height: var(--pep-header-h);
+    --rail-height: 62px;
+    --center-panel: clamp(116px, 37%, 260px);
+  }
+  [data-module="header"] .pep-header-row { padding: 0; }
+  [data-module="header"] .pep-header-nav {
+    width: 100%;
+    align-self: flex-start;
+    height: 82%;
+    padding-inline: clamp(10px, 3vw, 38px);
+    justify-content: space-between;
+  }
+  [data-module="header"] .pep-header-keys { top: calc(100% + 10px); }
+  [data-module="header"] .pep-header-key { --pep-button-padding: 6px 10px; }
+}
+
+.pep-selected-rail i:not(:last-child) { margin-right: -.8px; }
