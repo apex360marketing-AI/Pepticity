@@ -1,0 +1,196 @@
+/* Size each rendered chrome label against the live face and tracking of v25.
+   The metric span holds the actual line width across the existing breakpoints. */
+#join .pep-metal-type {
+  position: relative;
+  display: inline-block;
+  justify-self: center;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: none;
+  filter: none;
+  animation: none;
+}
+#join .pep-metal-measure { color: #d9dde0; -webkit-text-fill-color: #d9dde0; }
+#join [data-metal-ready] .pep-metal-measure { opacity: 0; }
+#join .pep-metal-type:not([data-metal-ready]) img { visibility: hidden; }
+#join .pep-metal-type img {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+  width: 100%;
+  height: 1.1cap;
+}
+#join .pep-hx-title::before,
+#join .pep-hx-title::after { content: none; }
+#join .pep-metal-title { font-size: 115%; }
+#join .pep-metal-cards { font-size: 110%; }
+#join .pep-metal-lifetime { font-size: 108%; }
+#join .pep-hx-offer { max-width: 100%; min-width: 0; justify-items: center; }
+#join .pep-hx-offer-first { width: max-content; max-width: 100%; }
+#join .pep-hx-number {
+  /* Match the old painted 105×62 units in the 120-wide viewBox.
+     The selected mirror face occupies 478×246 pixels of its 512×256 atlas. */
+  --previous-number-width: clamp(51px, 5vw, 72px);
+  width: calc(var(--previous-number-width) * .875 * .85 * 512 / 478);
+  height: calc(var(--previous-number-width) * 62 / 120 * .85 * 256 / 246);
+  animation: none;
+  filter: none;
+}
+@media (max-width: 480px) {
+  #join .pep-hx-number { --previous-number-width: 50px; }
+}
+
+#top .pep-hero-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(470px, 41vw, 600px)) minmax(0, 1fr);
+  gap: clamp(8px, 1.75vw, 32px);
+  width: min(100%, 1620px);
+  margin-inline: auto;
+}
+#top .pep-hero-bottle {
+  justify-self: center;
+  width: min(100%, 350px, 39vh);
+  height: auto;
+  margin: 0;
+  aspect-ratio: 320 / 426;
+  translate: none;
+}
+#top .pep-hero-turntable { object-fit: contain; }
+@media (max-width: 799px) {
+  #top .pep-hero-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 0;
+  }
+  #top #join { grid-column: 1 / -1; grid-row: 1; justify-self: center; max-width: 540px; }
+  #top .pep-hero-bottle { grid-row: 2; width: min(100%, 200px, 24vh); }
+  #top [data-hero-peptide="KPV"] { justify-self: end; }
+  #top [data-hero-peptide="GHK-Cu"] { justify-self: start; }
+}
+
+/* Let a short viewport use the card's inner width before compressing the chrome lettering. */
+#join .pep-hx { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 360px) {
+  #join .pep-hx-offer-first { gap: 5px; }
+  #join .pep-metal-cards { letter-spacing: .035em; }
+}
+
+/* Older offer spans also paint a text-clipped background through descendants. */
+#join .pep-hx-offer > .pep-hx-offer-first,
+#join .pep-hx-offer > .pep-metal-type:last-child,
+#join .pep-hx-offer .pep-metal-measure {
+  background: none;
+  animation: none;
+  filter: none;
+}
+
+/* Use the same exposure as the wordmark above the offer. Light the artwork
+   itself so the original blue text sweep cannot tint the lifetime line. */
+#join .pep-metal-type img,
+#join .pep-hx-number {
+  filter: brightness(1.18);
+}
+
+#join .pep-metal-title { --letter-art: url("lettering/grand-opening.webp"); }
+#join .pep-metal-cards { --letter-art: url("lettering/platinum-cards.webp"); }
+#join .pep-metal-lifetime { --letter-art: url("lettering/lifetime-offer.webp"); }
+
+/* A second copy supplies only the cut edges for the original moving glint. */
+#join .pep-metal-type[data-metal-ready]::after,
+#join .pep-hx-brand::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1.1cap;
+  transform: translateY(-50%);
+  background: var(--letter-art) center / 100% 100% no-repeat;
+  filter: url("#pep-letter-rim") drop-shadow(0 0 1.4px rgba(var(--pep-light-rgb), .80));
+  mask-image: linear-gradient(96deg, transparent 35%, #000 49%, transparent 63%);
+  mask-size: 300% 100%;
+  mask-position: 130% 0;
+  animation: pep-opening-edge-pass 12s cubic-bezier(.37,.01,.18,1) infinite;
+}
+#join .pep-hx-offer .pep-metal-type[data-metal-ready]::after {
+  mask-image: linear-gradient(105deg, transparent 38%, #000 50%, transparent 62%);
+  animation: pep-offer-edge-pass 7.5s ease-in-out .6s infinite;
+}
+@keyframes pep-offer-edge-pass {
+  0%, 12% { mask-position: 130% 0; }
+  52%, 100% { mask-position: -30% 0; }
+}
+#join .pep-hx-number { animation: pep-card-number-glow 10s ease-in-out infinite; }
+#join .pep-hx-brand-word {
+  filter: brightness(1.36) drop-shadow(0 0 .65px rgba(var(--pep-beam-rgb), .85)) drop-shadow(0 2px 2px #090c11);
+}
+/* Keep the wordmark silver under every palette, including chartreuse. */
+#join .pep-hx-brand {
+  width: clamp(180px, 18vw, 235px);
+  filter: none;
+  --pep-beam-rgb: 225, 239, 255;
+  --pep-light-rgb: 112, 166, 233;
+}
+#join .pep-hx-brand-word, #join .pep-hx-brand-p {
+  width: 100%;
+  height: 100%;
+}
+:root[data-pep-ambient="chartreuse"] #join .pep-hx-eyebrow {
+  position: relative;
+}
+/* The moving quilt also reflects through clear glass. Neutralize its yellow
+   reflection directly beneath the wordmark, fading out into the card. */
+:root[data-pep-ambient="chartreuse"] #join .pep-hx-eyebrow::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -16px -30px;
+  -webkit-backdrop-filter: grayscale(1);
+  backdrop-filter: grayscale(1);
+  mask-image: radial-gradient(ellipse 72% 80%, #000 63%, transparent 100%);
+}
+#join .pep-hx-brand::after {
+  --letter-art: url("../glass/wordmark.webp");
+  inset: 0;
+  height: 100%;
+  transform: none;
+  z-index: 2;
+  opacity: .72;
+  animation-delay: -3s;
+}
+#join .pep-brand-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: rgb(var(--pep-beam-rgb));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.2px;
+  filter: drop-shadow(0 0 1px rgb(var(--pep-light-rgb)));
+}
+#join .pep-brand-sparks path {
+  stroke-dasharray: 1;
+  animation: pep-brand-spark-travel 7s linear infinite;
+}
+#join .pep-brand-sparks path:nth-child(2) { animation-delay: -1.9s; }
+#join .pep-brand-sparks path:nth-child(3) { animation-delay: -4.2s; }
+#join .pep-brand-sparks path:nth-child(4) { animation-delay: -5.6s; }
+@keyframes pep-brand-spark-travel {
+  0%, 40% { opacity: 0; stroke-dashoffset: 1; }
+  46% { opacity: .85; }
+  53% { opacity: .85; stroke-dashoffset: 0; }
+  62%, 100% { opacity: 0; stroke-dashoffset: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #join .pep-metal-type[data-metal-ready]::after,
+  #join .pep-hx-brand::after,
+  #join .pep-brand-sparks { display: none; }
+  #join .pep-hx-number { animation: none; }
+}

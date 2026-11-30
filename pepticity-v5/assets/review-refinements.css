@@ -1,0 +1,147 @@
+/* Review-only corrections: a persistent menu aligned to the Founder frame,
+   and the two native consent checkboxes in the approved K25 glass material.
+   No content, approved P artwork, other controls or ambient colours change. */
+:root { --pep-review-header-clearance: 88px; }
+
+html body [data-module="header"] {
+  position: sticky;
+  top: 8px;
+  /* Founder frame: max-width1180 with clamp(16px,4vw,64px) room gutters. */
+  width: min(1180px, calc(100% - clamp(32px, 8vw, 128px)));
+  z-index: 10;
+}
+/* The legacy controller may still mark downward travel as tucked. Keep the
+   same visible menu and clearance in BOTH directions, including after links. */
+html body [data-module="header"][data-tuck] { transform: none; }
+html body [data-module="header"][data-menu-open] { z-index: 25; }
+
+@media (max-width: 1199px) {
+  :root { --pep-review-header-clearance: calc(24px + clamp(40px, 12.2vw, 61px)); }
+}
+
+#founders-consents .pep-hooks-consent {
+  min-height: 44px;
+  align-items: center;
+}
+#founders-consents .pep-hooks-tick {
+  --kc: 13px;
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  clip-path: none;
+  background: none;
+  filter: var(--pep-button-shadow);
+  transition: filter .36s ease;
+}
+#founders-consents .pep-hooks-tick::before,
+#founders-consents .pep-hooks-tick::after {
+  content: "";
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  transition: transform .36s var(--pep-ease), background .3s ease;
+}
+#founders-consents .pep-hooks-tick::before {
+  /* Keep angle-dependent values on the animated pseudo-element. --k25a is a
+     registered non-inheriting property, exactly as on the shared K25 rim. */
+  --pep-consent-edge: conic-gradient(from var(--k25a), #5a616c, #0a0c0f 12%, #262b33 30%, #6b7380 50%, #0a0c0f 62%, #262b33 80%, #5a616c);
+  --pep-consent-edge-on: conic-gradient(from var(--k25a), #5a616c, #0a0c0f 10%, var(--pep-light) 22%, var(--pep-beam) 27%, var(--pep-light) 32%, #0a0c0f 44%, #6b7380 56%, #0a0c0f 66%, var(--pep-light) 76%, var(--pep-beam) 80%, var(--pep-light) 84%, #262b33 94%, #5a616c);
+  inset: 0;
+  z-index: 0;
+  clip-path: polygon(evenodd, var(--kc) 0, calc(100% - var(--kc)) 0, 100% var(--kc), 100% calc(100% - var(--kc)), calc(100% - var(--kc)) 100%, var(--kc) 100%, 0 calc(100% - var(--kc)), 0 var(--kc), var(--kc) 0, calc(var(--kc) + 4px * .414) 4px, 4px calc(var(--kc) + 4px * .414), 4px calc(100% - var(--kc) - 4px * .414), calc(var(--kc) + 4px * .414) calc(100% - 4px), calc(100% - var(--kc) - 4px * .414) calc(100% - 4px), calc(100% - 4px) calc(100% - var(--kc) - 4px * .414), calc(100% - 4px) calc(var(--kc) + 4px * .414), calc(100% - var(--kc) - 4px * .414) 4px, calc(var(--kc) + 4px * .414) 4px);
+  background: var(--pep-consent-edge);
+}
+#founders-consents .pep-hooks-tick::after {
+  inset: 4px;
+  z-index: 1;
+  clip-path: polygon(calc(var(--kc) - 1.7px) 0, calc(100% - calc(var(--kc) - 1.7px)) 0, 100% calc(var(--kc) - 1.7px), 100% calc(100% - calc(var(--kc) - 1.7px)), calc(100% - calc(var(--kc) - 1.7px)) 100%, calc(var(--kc) - 1.7px) 100%, 0 calc(100% - calc(var(--kc) - 1.7px)), 0 calc(var(--kc) - 1.7px));
+  background: var(--pep-button-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(var(--pep-beam-rgb), .5);
+}
+#founders-consents .pep-hooks-check {
+  /* A stable, complete44px native hit target; only decorative glass moves. */
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  clip-path: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+#founders-consents .pep-hooks-check:checked {
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 10.5 8 15 16.5 5' fill='none' stroke='%23cfe6ff' stroke-width='2.5' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E");
+}
+#founders-consents .pep-hooks-tick[data-pep-consent-ready] .pep-hooks-check { background-image: none; }
+#founders-consents .pep-consent-checkmark {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 10.5 8 15 16.5 5' fill='none' stroke='%23cfe6ff' stroke-width='2.5' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  filter: drop-shadow(0 1px 0 #0d1014) drop-shadow(0 0 4px rgba(var(--pep-beam-rgb),.5));
+  transition: opacity .2s ease, transform .36s var(--pep-ease);
+}
+#founders-consents .pep-hooks-check:checked ~ .pep-consent-checkmark { opacity: 1; }
+#founders-consents .pep-hooks-tick:has(.pep-hooks-check:checked)::before,
+#founders-consents .pep-hooks-tick:has(.pep-hooks-check:focus-visible)::before,
+#founders-consents .pep-hooks-tick:has(.pep-hooks-check[aria-invalid="true"])::before {
+  background: var(--pep-consent-edge-on);
+}
+#founders-consents .pep-hooks-tick:has(.pep-hooks-check:checked)::after,
+#founders-consents .pep-hooks-tick:has(.pep-hooks-check:focus-visible)::after {
+  background: var(--pep-button-glass-on);
+}
+#founders-consents .pep-hooks-tick:has(.pep-hooks-check:focus-visible) {
+  padding: 0;
+  background: none;
+  filter: drop-shadow(0 0 .8px var(--pep-beam)) drop-shadow(0 0 8px var(--pep-beam)) drop-shadow(0 8px 10px rgba(0,0,0,.55));
+}
+#founders-consents .pep-hooks-tick:has(.pep-hooks-check[aria-invalid="true"]) { padding: 0; background: none; }
+@media (hover: hover) {
+  #founders-consents .pep-hooks-consent:hover .pep-hooks-tick:not(:has(input:disabled)) { filter: var(--pep-button-shadow-on); }
+  #founders-consents .pep-hooks-consent:hover .pep-hooks-tick:not(:has(input:disabled))::before {
+    background: var(--pep-consent-edge-on);
+    animation: pep-k25-run 2.6s linear infinite;
+  }
+  #founders-consents .pep-hooks-consent:hover .pep-hooks-tick:not(:has(input:disabled))::after { background: var(--pep-button-glass-on); }
+  #founders-consents .pep-hooks-consent:hover .pep-hooks-tick:not(:has(input:disabled))::before,
+  #founders-consents .pep-hooks-consent:hover .pep-hooks-tick:not(:has(input:disabled))::after,
+  #founders-consents .pep-hooks-consent:hover .pep-hooks-tick:not(:has(input:disabled)) .pep-consent-checkmark { transform: var(--pep-button-lift); }
+}
+#founders-consents .pep-hooks-consent:active .pep-hooks-tick:not(:has(input:disabled))::before,
+#founders-consents .pep-hooks-consent:active .pep-hooks-tick:not(:has(input:disabled))::after,
+#founders-consents .pep-hooks-consent:active .pep-hooks-tick:not(:has(input:disabled)) .pep-consent-checkmark { transform: translateY(-1px) scale(.985); }
+#founders-consents .pep-hooks-tick:has(input:disabled) { opacity: .5; }
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  #founders-consents .pep-hooks-tick::after { background-color: rgba(14,18,24,.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #founders-consents .pep-hooks-tick,
+  #founders-consents .pep-hooks-tick::before,
+  #founders-consents .pep-hooks-tick::after,
+  #founders-consents .pep-consent-checkmark {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+@media (forced-colors: active) {
+  #founders-consents .pep-hooks-tick::before,
+  #founders-consents .pep-hooks-tick::after,
+  #founders-consents .pep-consent-checkmark { display: none; }
+  #founders-consents .pep-hooks-check { appearance: auto; -webkit-appearance: checkbox; background: none; }
+  #founders-consents .pep-hooks-check:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}

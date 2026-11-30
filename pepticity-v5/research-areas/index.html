@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-pep-preview="true" data-pep-endpoint="" data-pep-restock="false">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LnDXFP4dojXlKd7bkH/0bOsbSN3dWgfbn0Y3KU8pyNo='; style-src 'self' 'unsafe-inline'; media-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE RESEARCH AREAS · PEPTICITY</title>
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<!-- THE RESEARCH AREAS (build B, Nov 29 2026). The store's own CSS (store.css is generated from ../index.html, nothing restyled),
+     its header rail (menu 58 picture), its ground, its hook rooms and its footer. Frame guard: frame-ancestors cannot be set in a
+     meta tag; research-areas.js refuses to show the page inside another site's frame (the house rule for a static host). -->
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="../assets/ambient/ambient.css">
+<link rel="stylesheet" href="../assets/shared-buttons.css">
+<link rel="stylesheet" href="../assets/review-refinements.css">
+<link rel="stylesheet" href="../assets/menu58/approved-header.css">
+<style data-pep-src="research-areas/page.css">
+/* New rooms only; nothing existing is restyled. */
+.pep-hooks-room[data-hooks="ra-intro"], .pep-hooks-room[data-hooks="ra-area"] { min-height: 100svh; display: grid; align-content: center; }
+.pep-hooks-room[data-hooks="ra-intro"] { padding-top: calc(var(--pep-review-header-clearance, 88px) + var(--pep-hooks-pad-top)); }
+.pep-hooks-sheets { position: static; }
+/* the longest area word (PERFORMANCE) fits its column; the sheet heading takes the house sheet size (.pep-hooks-sheet) */
+.pep-hooks-room[data-hooks^="ra-"] .pep-hooks-head { font-size: clamp(28px, 3.6vw, 56px); }
+#pep-brief-sheet .pep-hooks-head { font-size: 26px; margin-right: 48px; margin-bottom: 14px; }
+@media (max-width: 600px) { #pep-brief-sheet .pep-fr-dialog-in > .pep-hooks-eyebrow { margin-top: 30px; } }   /* below the CLOSE key on phones */
+/* inside the sheet a step shows at once: Chromium left the house step fade pending (opacity 0) after the sheet was reopened */
+#pep-brief-sheet .pep-hooks-step { animation: none; }
+html[data-pep-framed] body { display: none; }
+
+/* Higgsfield photos (owner, 30 Nov 2026): one chamfered photo panel per room. No new colour: black fade only, the house hairline. */
+.pep-photo { position: relative; margin: 0 0 clamp(16px, 2.4vw, 26px); aspect-ratio: 16 / 9; overflow: hidden;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+.pep-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* owner, 30 Nov 2026: the glint is PLATINUM CHROME, never gold (wordmark and guide label) */
+.pep-header-brand::after { color: transparent; }   /* the browser link blue never shows */
+:root { --pep-gold-glint-stops: transparent 45%, rgba(207, 230, 255, .30) 48%, #f4f8fc 50%, rgba(196, 206, 218, .55) 51%, transparent 55%; }
+.pep-hooks-room .pep-hooks-glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; }
+</style>
+<script src="research-areas.js"></script>
+<script src="../assets/ground/pep-quilt.js" defer></script>
+<script src="../assets/shared-buttons.js" defer></script>
+<script>
+(function () {
+  var SURFACE = 0.10;
+  var REACH = 75;
+  function mount() { var root = document.querySelector('[data-module="ground"]'); if (window.PEPQuilt && root) { window.PEPQuilt.mount(root, { surface: SURFACE, variant: 'none', reach: REACH }); } }
+  function later() { setTimeout(mount, 1500); }   // like the store, the quilt starts a moment after the page
+  if (document.readyState === 'complete') { later(); } else { window.addEventListener('load', later); }
+})();
+</script>
+</head>
+<body>
+<div data-module="ground" data-effect="bg-21" aria-hidden="true"><div class="pep-ground-grain"></div></div>
+<!-- header: the store's markup, same classes and labels (SHOP · PEPTIDES · RESEARCH · ABOUT · CART). No ambient picker and no
+     drop-down (it needs the store's catalogue script). Only the hrefs change, to point back into the store. -->
+<header data-module="header">
+  <div class="pep-selected-rail" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="pep-header-row">
+    <a class="pep-header-brand" href="../#top" aria-label="PEPTICITY, back to the store"></a>
+    <span class="pep-header-div" aria-hidden="true"></span>
+    <nav class="pep-header-nav" aria-label="Main">
+      <span class="pep-header-kwrap pep-header-kwrap--menu"><button class="pep-header-key pep-header-menu" type="button" data-menu-key aria-expanded="false" aria-controls="pep-header-keys"><span class="pep-header-label">MENU</span></button></span>
+      <ul class="pep-header-keys" id="pep-header-keys">
+        <li><span class="pep-header-kwrap pep-header-kwrap--shop"><a class="pep-header-key" href="../#lineup" data-key="shop"><span class="pep-header-label">SHOP</span></a></span></li>
+        <li class="pep-header-li--drop"><span class="pep-header-kwrap pep-header-kwrap--hero"><a class="pep-header-key pep-header-key--hero" href="../#lineup" data-key="peptides"><span class="pep-header-label">PEPTIDES</span></a><i class="pep-header-glow" aria-hidden="true"></i></span></li>
+        <li><span class="pep-header-kwrap pep-header-kwrap--research"><a class="pep-header-key" href="../#doors" data-key="research"><span class="pep-header-label">RESEARCH</span></a></span></li>
+        <li><span class="pep-header-kwrap pep-header-kwrap--about"><a class="pep-header-key" href="../#standard" data-key="about"><span class="pep-header-label">ABOUT</span></a></span></li>
+      </ul>
+      <span class="pep-header-kwrap pep-header-kwrap--cart"><a class="pep-header-key" href="../" data-key="cart" aria-label="CART, back to the store"><span class="pep-header-label">CART</span> <span class="pep-header-count" data-cart-count aria-label="items in cart">0</span></a></span>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<!-- ROOM 1: THE RESEARCH AREAS, with the page's primary ask H71 (THE PEPTICITY RESEARCH FILE, a document the visitor asks for:
+     it sends with no box ticked; the one box is optional and only adds GRACE'S LETTER). -->
+<section data-module="hooks" data-hooks="ra-intro" class="pep-hooks-room" id="top" aria-labelledby="pep-ra-title">
+  <div class="pep-hooks-frame" data-hooks-ask>
+    <span class="pep-hooks-glow" aria-hidden="true"></span>
+    <div class="pep-hooks-glass">
+      <span class="pep-hooks-bevel" aria-hidden="true"></span>
+      <span class="pep-hooks-sweep" aria-hidden="true"></span>
+      <span class="pep-hooks-sill" aria-hidden="true"></span>
+      <div class="pep-hooks-in">
+        <div class="pep-hooks-copy">
+          <p class="pep-hooks-eyebrow">PEPTICITY RESEARCH</p>
+          <h1 class="pep-chrome-head pep-hooks-head" id="pep-ra-title" data-text="THE RESEARCH AREAS"><span class="pep-hooks-face">THE RESEARCH AREAS</span></h1>
+          <p class="pep-hooks-lede">Four fields of published research, in plain words. Each one has a short brief we can email you. No promises and no advice.</p>
+          <nav class="pep-hooks-row" aria-label="The four research areas">
+            <a class="pep-hooks-alt" href="#athletes"><span>ATHLETES</span></a>
+            <a class="pep-hooks-alt" href="#longevity"><span>55+</span></a>
+            <a class="pep-hooks-alt" href="#energy"><span>CELL ENERGY</span></a>
+            <a class="pep-hooks-alt" href="#recovery"><span>TENDONS</span></a>
+            <a class="pep-hooks-alt" href="../"><span>BACK TO THE STORE</span></a>
+          </nav>
+        </div>
+        <form class="pep-hooks-form" method="post" action="" data-hook="H71" data-slot="research-areas" data-ghl-form="research-file" data-effect="frm-103" data-more-form novalidate>
+          <div class="pep-hooks-step" data-step="email">
+            <p class="pep-hooks-prompt">THE PEPTICITY RESEARCH FILE</p>
+            <p class="pep-hooks-lede">All four research areas, and how to read the evidence, in one PDF. No product names.</p>
+            <div class="pep-hooks-field pep-hooks-field--gap">
+              <label class="pep-hooks-label" for="pep-ra-file-email">EMAIL</label>
+              <span class="pep-hooks-well"><input class="pep-hooks-input" id="pep-ra-file-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="160" required data-field="email" aria-describedby="pep-ra-file-email-err"></span>
+              <p class="pep-hooks-err" id="pep-ra-file-email-err" role="alert" data-err="email" hidden>That email looks incomplete.</p>
+            </div>
+            <label class="pep-hooks-consent">
+              <span class="pep-hooks-tick"><input class="pep-hooks-check" type="checkbox" name="consent_email" data-consent="email"></span>
+              <span class="pep-hooks-consent-text" data-consent-text>Yes, PEPTICITY may also email me GRACE'S LETTER each month and PEPTICITY news. I can unsubscribe any time.</span>
+            </label>
+            <p class="pep-hooks-err" role="alert" data-err="send" hidden>That did not go through. Please try again.</p>
+            <button class="pep-hooks-btn" type="submit"><span class="pep-hooks-btn-word">EMAIL ME THE RESEARCH FILE</span><span class="pep-hooks-btn-ring" aria-hidden="true"></span><span class="pep-hooks-btn-done" aria-hidden="true"></span></button>
+            <p class="pep-hooks-fine">For adults. Sent by PEPTICITY, [FROM GRACE: legal business name], only to send what you asked for. Your details never go to ad platforms.</p>
+            <button class="pep-footer-link" type="button" data-sheet-open="privacy" aria-haspopup="dialog">READ THE PRIVACY PROMISE</button>
+          </div>
+          <div class="pep-hooks-step" data-step="done" hidden>
+            <p class="pep-hooks-done" tabindex="-1" data-step-head data-text="YOUR RESEARCH FILE IS READY."><span class="pep-hooks-face">YOUR RESEARCH FILE IS READY.</span></p>
+            <p class="pep-hooks-next">PEPTICITY will email the file to you when it is ready.</p>
+            <p class="pep-hooks-next" data-preview-line hidden>Preview only: nothing was sent yet.</p>
+            <div class="pep-hooks-row" data-gate="preview" hidden>
+              <a class="pep-hooks-go" href="../research-file/pepticity-research-file.pdf" target="_blank" rel="noopener"><span>OPEN THE RESEARCH FILE</span></a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ROOM 2: AREA 01 IF YOU TRAIN. No product name on this page (peptide-regulatory C.01.044); no link to the lineup under a goal area (C.01.044 adjacency); the second key goes back to the research file form.
+     ONE key, opening the brief sheet (H72) on request only. -->
+<section data-module="hooks" data-hooks="ra-area" class="pep-hooks-room" id="athletes" aria-labelledby="pep-ra-athletes-title">
+  <div class="pep-hooks-frame" data-hooks-ask>
+    <span class="pep-hooks-glow" aria-hidden="true"></span>
+    <div class="pep-hooks-glass">
+      <span class="pep-hooks-bevel" aria-hidden="true"></span>
+      <span class="pep-hooks-sweep" aria-hidden="true"></span>
+      <span class="pep-hooks-sill" aria-hidden="true"></span>
+      <div class="pep-hooks-in">
+        <div class="pep-hooks-copy">
+          <figure class="pep-photo" aria-hidden="true"><img src="../assets/photos/athletes-1600.webp" srcset="../assets/photos/athletes-900.webp 900w, ../assets/photos/athletes-1600.webp 1600w" sizes="(max-width: 800px) 92vw, 46vw" width="1600" height="905" alt="" loading="lazy" decoding="async"></figure>
+          <p class="pep-hooks-eyebrow">AREA 01</p>
+          <h2 class="pep-chrome-head pep-hooks-head" id="pep-ra-athletes-title" data-text="IF YOU TRAIN"><span class="pep-hooks-face">IF YOU TRAIN</span></h2>
+          <p class="pep-hooks-lede">The field: growth-hormone biology, in plain words.</p>
+          <p class="pep-hooks-lede">This field studies the growth-hormone axis: the signals passed between the brain, the pituitary gland and the liver. Our notes set out what researchers have looked at, in plain words. Many peptides are banned at all times in tested sport; your sport&#x27;s anti-doping body has the current list.</p>
+        </div>
+        <div class="pep-hooks-form">
+          <p class="pep-hooks-prompt">WHAT THE FIELD LOOKS AT</p>
+          <ul class="pep-hooks-facts" role="list">
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">01</span><span class="pep-hooks-fact-line">THE GROWTH-HORMONE AXIS</span></li>
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">02</span><span class="pep-hooks-fact-line">HOW GLANDS RELEASE HORMONES</span></li>
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">03</span><span class="pep-hooks-fact-line">WHAT STUDIES MEASURED</span></li>
+          </ul>
+          <div class="pep-hooks-row">
+            <button class="pep-hooks-btn" type="button" data-brief-open="athletes" data-brief-title="THE ATHLETES BRIEF" data-brief-page="3" aria-haspopup="dialog" aria-controls="pep-brief-sheet"><span class="pep-hooks-btn-word">SEND ME THE ATHLETES BRIEF</span></button>
+            <a class="pep-hooks-alt" href="#top"><span>GET THE RESEARCH FILE</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ROOM 3: AREA 02 IF YOU'RE 55+. No product name on this page (peptide-regulatory C.01.044); no link to the lineup under a goal area (C.01.044 adjacency); the second key goes back to the research file form.
+     ONE key, opening the brief sheet (H72) on request only. -->
+<section data-module="hooks" data-hooks="ra-area" class="pep-hooks-room" id="longevity" aria-labelledby="pep-ra-longevity-title">
+  <div class="pep-hooks-frame" data-hooks-ask>
+    <span class="pep-hooks-glow" aria-hidden="true"></span>
+    <div class="pep-hooks-glass">
+      <span class="pep-hooks-bevel" aria-hidden="true"></span>
+      <span class="pep-hooks-sweep" aria-hidden="true"></span>
+      <span class="pep-hooks-sill" aria-hidden="true"></span>
+      <div class="pep-hooks-in">
+        <div class="pep-hooks-copy">
+          <figure class="pep-photo" aria-hidden="true"><img src="../assets/photos/longevity-1600.webp" srcset="../assets/photos/longevity-900.webp 900w, ../assets/photos/longevity-1600.webp 1600w" sizes="(max-width: 800px) 92vw, 46vw" width="1600" height="905" alt="" loading="lazy" decoding="async"></figure>
+          <p class="pep-hooks-eyebrow">AREA 02</p>
+          <h2 class="pep-chrome-head pep-hooks-head" id="pep-ra-longevity-title" data-text="IF YOU'RE 55+"><span class="pep-hooks-face">IF YOU'RE 55+</span></h2>
+          <p class="pep-hooks-lede">The field: ageing biology, in plain words.</p>
+          <p class="pep-hooks-lede">Ageing biology studies how cells and tissues change over time. Our notes explain telomeres, the body clock and cell ageing, and where the open questions are. Nothing here is advice.</p>
+        </div>
+        <div class="pep-hooks-form">
+          <p class="pep-hooks-prompt">WHAT THE FIELD LOOKS AT</p>
+          <ul class="pep-hooks-facts" role="list">
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">01</span><span class="pep-hooks-fact-line">TELOMERES</span></li>
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">02</span><span class="pep-hooks-fact-line">THE BODY CLOCK</span></li>
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">03</span><span class="pep-hooks-fact-line">HOW TISSUES CHANGE OVER TIME</span></li>
+          </ul>
+          <div class="pep-hooks-row">
+            <button class="pep-hooks-btn" type="button" data-brief-open="longevity" data-brief-title="THE 55+ BRIEF" data-brief-page="4" aria-haspopup="dialog" aria-controls="pep-brief-sheet"><span class="pep-hooks-btn-word">SEND ME THE 55+ BRIEF</span></button>
+            <a class="pep-hooks-alt" href="#top"><span>GET THE RESEARCH FILE</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ROOM 4: AREA 03 HOW CELLS MAKE ENERGY. No product name on this page (peptide-regulatory C.01.044); no link to the lineup under a goal area (C.01.044 adjacency); the second key goes back to the research file form.
+     ONE key, opening the brief sheet (H72) on request only. -->
+<section data-module="hooks" data-hooks="ra-area" class="pep-hooks-room" id="energy" aria-labelledby="pep-ra-energy-title">
+  <div class="pep-hooks-frame" data-hooks-ask>
+    <span class="pep-hooks-glow" aria-hidden="true"></span>
+    <div class="pep-hooks-glass">
+      <span class="pep-hooks-bevel" aria-hidden="true"></span>
+      <span class="pep-hooks-sweep" aria-hidden="true"></span>
+      <span class="pep-hooks-sill" aria-hidden="true"></span>
+      <div class="pep-hooks-in">
+        <div class="pep-hooks-copy">
+          <figure class="pep-photo" aria-hidden="true"><img src="../assets/photos/energy-1600.webp" srcset="../assets/photos/energy-900.webp 900w, ../assets/photos/energy-1600.webp 1600w" sizes="(max-width: 800px) 92vw, 46vw" width="1600" height="905" alt="" loading="lazy" decoding="async"></figure>
+          <p class="pep-hooks-eyebrow">AREA 03</p>
+          <h2 class="pep-chrome-head pep-hooks-head" id="pep-ra-energy-title" data-text="HOW CELLS MAKE ENERGY"><span class="pep-hooks-face">HOW CELLS MAKE ENERGY</span></h2>
+          <p class="pep-hooks-lede">The field: cellular energy (mitochondria), in plain words.</p>
+          <p class="pep-hooks-lede">Cellular energy research looks at the mitochondria, the parts of a cell that turn nutrients into usable energy, and the coenzymes they rely on. Our notes explain the terms researchers use and what each kind of study set out to measure.</p>
+        </div>
+        <div class="pep-hooks-form">
+          <p class="pep-hooks-prompt">WHAT THE FIELD LOOKS AT</p>
+          <ul class="pep-hooks-facts" role="list">
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">01</span><span class="pep-hooks-fact-line">MITOCHONDRIA</span></li>
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">02</span><span class="pep-hooks-fact-line">COENZYMES</span></li>
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">03</span><span class="pep-hooks-fact-line">HOW CELLS MAKE ENERGY</span></li>
+          </ul>
+          <div class="pep-hooks-row">
+            <button class="pep-hooks-btn" type="button" data-brief-open="energy" data-brief-title="THE CELL ENERGY BRIEF" data-brief-page="5" aria-haspopup="dialog" aria-controls="pep-brief-sheet"><span class="pep-hooks-btn-word">SEND ME THE CELL ENERGY BRIEF</span></button>
+            <a class="pep-hooks-alt" href="#top"><span>GET THE RESEARCH FILE</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ROOM 5: AREA 04 HOW TENDONS WORK. No product name on this page (peptide-regulatory C.01.044); no link to the lineup under a goal area (C.01.044 adjacency); the second key goes back to the research file form.
+     ONE key, opening the brief sheet (H72) on request only. -->
+<section data-module="hooks" data-hooks="ra-area" class="pep-hooks-room" id="recovery" aria-labelledby="pep-ra-recovery-title">
+  <div class="pep-hooks-frame" data-hooks-ask>
+    <span class="pep-hooks-glow" aria-hidden="true"></span>
+    <div class="pep-hooks-glass">
+      <span class="pep-hooks-bevel" aria-hidden="true"></span>
+      <span class="pep-hooks-sweep" aria-hidden="true"></span>
+      <span class="pep-hooks-sill" aria-hidden="true"></span>
+      <div class="pep-hooks-in">
+        <div class="pep-hooks-copy">
+          <figure class="pep-photo" aria-hidden="true"><img src="../assets/photos/tendons-1600.webp" srcset="../assets/photos/tendons-900.webp 900w, ../assets/photos/tendons-1600.webp 1600w" sizes="(max-width: 800px) 92vw, 46vw" width="1600" height="905" alt="" loading="lazy" decoding="async"></figure>
+          <p class="pep-hooks-eyebrow">AREA 04</p>
+          <h2 class="pep-chrome-head pep-hooks-head" id="pep-ra-recovery-title" data-text="HOW TENDONS WORK"><span class="pep-hooks-face">HOW TENDONS WORK</span></h2>
+          <p class="pep-hooks-lede">The field: connective-tissue biology, in plain words.</p>
+          <p class="pep-hooks-lede">Connective-tissue biology studies tendons, ligaments and the tissue around them, and how cells in those tissues signal to each other. Our notes summarise what has been studied and what is still unknown.</p>
+        </div>
+        <div class="pep-hooks-form">
+          <p class="pep-hooks-prompt">WHAT THE FIELD LOOKS AT</p>
+          <ul class="pep-hooks-facts" role="list">
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">01</span><span class="pep-hooks-fact-line">TENDONS AND LIGAMENTS</span></li>
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">02</span><span class="pep-hooks-fact-line">CONNECTIVE TISSUE</span></li>
+            <li class="pep-hooks-fact"><span class="pep-hooks-num" aria-hidden="true">03</span><span class="pep-hooks-fact-line">HOW CELLS SIGNAL</span></li>
+          </ul>
+          <div class="pep-hooks-row">
+            <button class="pep-hooks-btn" type="button" data-brief-open="recovery" data-brief-title="THE TENDONS BRIEF" data-brief-page="6" aria-haspopup="dialog" aria-controls="pep-brief-sheet"><span class="pep-hooks-btn-word">SEND ME THE TENDONS BRIEF</span></button>
+            <a class="pep-hooks-alt" href="#top"><span>GET THE RESEARCH FILE</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ROOM 6: GRACE'S LETTER (H70), inline. A marketing message, so its box is required (follow-up-sequences). -->
+<section data-module="hooks" data-hooks="ra-letter" class="pep-hooks-room" id="letter" aria-labelledby="pep-ra-letter-title">
+  <div class="pep-hooks-frame" data-hooks-ask>
+    <span class="pep-hooks-glow" aria-hidden="true"></span>
+    <div class="pep-hooks-glass">
+      <span class="pep-hooks-bevel" aria-hidden="true"></span>
+      <span class="pep-hooks-sweep" aria-hidden="true"></span>
+      <span class="pep-hooks-sill" aria-hidden="true"></span>
+      <div class="pep-hooks-in">
+        <div class="pep-hooks-copy">
+          <figure class="pep-photo" aria-hidden="true"><img src="../assets/photos/letter-1600.webp" srcset="../assets/photos/letter-900.webp 900w, ../assets/photos/letter-1600.webp 1600w" sizes="(max-width: 800px) 92vw, 46vw" width="1600" height="905" alt="" loading="lazy" decoding="async"></figure>
+          <p class="pep-hooks-eyebrow">ONCE A MONTH</p>
+          <h2 class="pep-chrome-head pep-hooks-head" id="pep-ra-letter-title" data-text="GRACE'S LETTER"><span class="pep-hooks-face">GRACE'S LETTER</span></h2>
+          <p class="pep-hooks-lede">Once a month, Grace writes to the FOUNDERS RESERVE: what is new on the shelf and what is coming next.</p>
+        </div>
+        <form class="pep-hooks-form" method="post" action="" data-hook="H70" data-slot="research-areas" data-ghl-form="graces-letter" data-effect="frm-103" data-more-form novalidate>
+          <div class="pep-hooks-step" data-step="email">
+            <p class="pep-hooks-prompt">WHERE SHOULD WE SEND IT?</p>
+            <div class="pep-hooks-field pep-hooks-field--gap">
+              <label class="pep-hooks-label" for="pep-ra-letter-email">EMAIL</label>
+              <span class="pep-hooks-well"><input class="pep-hooks-input" id="pep-ra-letter-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="160" required data-field="email" aria-describedby="pep-ra-letter-email-err"></span>
+              <p class="pep-hooks-err" id="pep-ra-letter-email-err" role="alert" data-err="email" hidden>That email looks incomplete.</p>
+            </div>
+            <label class="pep-hooks-consent">
+              <span class="pep-hooks-tick"><input class="pep-hooks-check" type="checkbox" name="consent_email" data-consent="email" data-required aria-describedby="pep-ra-letter-consent-err"></span>
+              <span class="pep-hooks-consent-text" data-consent-text>Yes, PEPTICITY may email me GRACE'S LETTER each month. I can unsubscribe any time.</span>
+            </label>
+            <label class="pep-hooks-consent">
+              <span class="pep-hooks-tick"><input class="pep-hooks-check" type="checkbox" name="consent_news" data-consent="news"></span>
+              <span class="pep-hooks-consent-text" data-consent-text>Yes, PEPTICITY may also email me PEPTICITY news. I can unsubscribe any time.</span>
+            </label>
+            <p class="pep-hooks-err" id="pep-ra-letter-consent-err" role="alert" data-err="consent" hidden>Tick the box so we can send the letter.</p>
+            <p class="pep-hooks-err" role="alert" data-err="send" hidden>That did not go through. Please try again.</p>
+            <button class="pep-hooks-btn" type="submit"><span class="pep-hooks-btn-word">SEND ME THE LETTER</span><span class="pep-hooks-btn-ring" aria-hidden="true"></span><span class="pep-hooks-btn-done" aria-hidden="true"></span></button>
+            <p class="pep-hooks-fine">For adults. Sent by PEPTICITY, [FROM GRACE: legal business name], only to send what you asked for. Your details never go to ad platforms.</p>
+            <button class="pep-footer-link" type="button" data-sheet-open="privacy" aria-haspopup="dialog">READ THE PRIVACY PROMISE</button>
+          </div>
+          <div class="pep-hooks-step" data-step="done" hidden>
+            <p class="pep-hooks-done" tabindex="-1" data-step-head data-text="YOU'RE IN THE FOUNDERS RESERVE."><span class="pep-hooks-face">YOU'RE IN THE FOUNDERS RESERVE.</span></p>
+            <p class="pep-hooks-next" data-preview-line hidden>Preview only: nothing was sent yet.</p>
+            <p class="pep-hooks-next">The next letter comes to your inbox.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- footer: the store's footer and its sheet, copied from ../index.html with only these changes: JOIN THE TEAM goes to
+     ../#founder-card; the label lines stay hidden (they are filled by the store's config script); two links added:
+     GRACE'S LETTER (#letter) and BACK TO THE STORE. -->
+<footer data-module="footer">
+  <div class="pep-footer-pane">
+    <div class="pep-footer-brand">
+      <p class="pep-footer-name pep-footer-3d" data-text="PEPTICITY"><span class="pep-footer-3d-face">PEPTICITY</span></p>
+      <p class="pep-footer-label" data-footer-label hidden></p>
+      <a class="pep-footer-join" href="../#founder-card">JOIN THE TEAM</a>
+    </div>
+    <nav class="pep-footer-nav" aria-label="Store information">
+      <button class="pep-footer-link" type="button" data-sheet-open="privacy" aria-haspopup="dialog">PRIVACY</button>
+      <button class="pep-footer-link" type="button" data-sheet-open="terms" aria-haspopup="dialog">TERMS</button>
+      <button class="pep-footer-link" type="button" data-sheet-open="shipping" aria-haspopup="dialog">SHIPPING AND RETURNS</button>
+      <button class="pep-footer-link" type="button" data-sheet-open="contact" aria-haspopup="dialog">CONTACT</button>
+      <a class="pep-footer-link" href="#letter">GRACE'S LETTER</a>
+      <a class="pep-footer-link" href="../">BACK TO THE STORE</a>
+    </nav>
+    <div class="pep-footer-fine">
+      <p>FOR ADULTS. PRICES IN CANADIAN DOLLARS.</p>
+      <p>2026 PEPTICITY. [FROM GRACE: legal business name]</p>
+      <p>[Final legal copy to be approved by counsel.]</p>
+    </div>
+  </div>
+
+  <dialog class="pep-footer-sheet">
+    <div class="pep-footer-sheet-in">
+      <button class="pep-footer-close" type="button" data-sheet-close>CLOSE</button>
+
+      <section class="pep-footer-doc" data-sheet="privacy" hidden>
+        <h2 class="pep-footer-title" id="pep-footer-t-privacy">PRIVACY</h2>
+        <p class="pep-footer-draft">[counsel to confirm: privacy wording]</p>
+        <h3>WHAT WE COLLECT</h3>
+        <p>Your email address when you join the PEPTICITY TEAM, or ask for the research file, a research brief, GRACE'S LETTER, a shelf alert or your shortlist. Which research area you asked about, kept only with your email. Your name and province if you choose to add them. What you order and where it ships, when you place an order.</p>
+        <h3>WHAT WE DO NOT COLLECT</h3>
+        <p>Nothing you type to the PEPTICITY GUIDE is sent or saved. This site has no advertising trackers. Your details never go to ad platforms.</p>
+        <h3>KEPT IN YOUR OWN BROWSER</h3>
+        <p>Your cart, and whether you have joined, are kept in your own browser so the site remembers them. Clearing your browser removes them.</p>
+        <h3>EMAIL</h3>
+        <p>We send PEPTICITY news only if you tick the box. Every email has an unsubscribe link.</p>
+        <h3>WHERE YOUR DETAILS ARE KEPT</h3>
+        <p>[FROM GRACE: the email tool and store system that hold customer details, and the country they are in]</p>
+        <h3>YOUR CHOICES</h3>
+        <p>Ask to see, correct or delete your details: [FROM GRACE: privacy contact email]</p>
+        <p>The person responsible for privacy: [FROM GRACE: name of the person responsible for privacy]</p>
+      </section>
+
+      <section class="pep-footer-doc" data-sheet="terms" hidden>
+        <h2 class="pep-footer-title" id="pep-footer-t-terms">TERMS</h2>
+        <p class="pep-footer-draft">[counsel to confirm: terms wording]</p>
+        <h3>WHO CAN ORDER</h3>
+        <p>Adults only: the age of majority in your province or territory.</p>
+        <p>[FROM GRACE: where orders ship]</p>
+        <h3>THE PRODUCTS</h3>
+        <p data-footer-label hidden></p>
+        <p>PEPTICITY gives no advice on any product.</p>
+        <h3>PRICES</h3>
+        <p>Prices are in Canadian dollars. Shipping and tax are shown before you pay.</p>
+        <h3>PAYMENT</h3>
+        <p>Payment is by Interac e-transfer for now: [FROM GRACE: e-transfer email]</p>
+        <h3>ORDERS</h3>
+        <p>[FROM GRACE: when an order is confirmed and when it ships]</p>
+        <h3>THE LAW</h3>
+        <p>[counsel to confirm: governing law and limits]</p>
+      </section>
+
+      <section class="pep-footer-doc" data-sheet="shipping" hidden>
+        <h2 class="pep-footer-title" id="pep-footer-t-shipping">SHIPPING AND RETURNS</h2>
+        <p class="pep-footer-draft">[counsel to confirm: shipping and returns wording]</p>
+        <h3>WHERE WE SHIP</h3>
+        <p>[FROM GRACE: where orders ship]</p>
+        <h3>WHAT IT COSTS</h3>
+        <p>[FROM GRACE: shipping price, and any order amount where shipping is included]</p>
+        <h3>HOW LONG IT TAKES</h3>
+        <p>[FROM GRACE: how long orders take]</p>
+        <h3>RETURNS</h3>
+        <p>[FROM GRACE: returns and damaged-order policy]</p>
+      </section>
+
+      <section class="pep-footer-doc" data-sheet="contact" hidden>
+        <h2 class="pep-footer-title" id="pep-footer-t-contact">CONTACT</h2>
+        <h3>EMAIL</h3>
+        <p>[FROM GRACE: contact email]</p>
+        <h3>THE BUSINESS</h3>
+        <p>[FROM GRACE: legal business name and mailing address]</p>
+        <h3>ABOUT AN ORDER</h3>
+        <p>Include your name and the date of your e-transfer.</p>
+      </section>
+    </div>
+  </dialog>
+</footer>
+<!-- SHEETS: the H72 brief sheet opens over the page ONLY when the visitor asks (never on its own, so it is not a pop-up).
+     The brief is one page of the no-names research file, as its own one-page PDF (research-file/brief-<area>.pdf).
+     Until counsel clears the file, OPEN THE BRIEF shows in a preview build only (data-gate="preview").
+     Smoked glass like every sheet over the page (r4/founders.css .pep-fr-dialog). The interest goes in the payload only. -->
+<div data-module="hooks" data-hooks="sheets" class="pep-hooks-sheets">
+  <dialog class="pep-fr-dialog" id="pep-brief-sheet" aria-labelledby="pep-brief-sheet-title" data-more-sheet="brief">
+    <div class="pep-fr-dialog-in">
+      <button class="pep-fr-x" type="button" data-more-close>CLOSE</button>
+      <p class="pep-hooks-eyebrow">THE RESEARCH AREAS</p>
+      <h2 class="pep-chrome-head pep-hooks-head" id="pep-brief-sheet-title" tabindex="-1" data-brief-heading data-text="THE BRIEF"><span class="pep-hooks-face">THE BRIEF</span></h2>
+      <form class="pep-hooks-form" method="post" action="" data-hook="H72" data-slot="research-areas" data-ghl-form="area-brief" data-effect="frm-103" data-more-form novalidate>
+        <div class="pep-hooks-step" data-step="email">
+          <p class="pep-hooks-lede">One page from THE PEPTICITY RESEARCH FILE: this research area in plain words. Notes only. No promises and no advice.</p>
+          <div class="pep-hooks-field pep-hooks-field--gap">
+              <label class="pep-hooks-label" for="pep-brief-email">EMAIL</label>
+              <span class="pep-hooks-well"><input class="pep-hooks-input" id="pep-brief-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="160" required data-field="email" aria-describedby="pep-brief-email-err"></span>
+              <p class="pep-hooks-err" id="pep-brief-email-err" role="alert" data-err="email" hidden>That email looks incomplete.</p>
+            </div>
+          <label class="pep-hooks-consent">
+              <span class="pep-hooks-tick"><input class="pep-hooks-check" type="checkbox" name="consent_email" data-consent="email"></span>
+              <span class="pep-hooks-consent-text" data-consent-text>Yes, PEPTICITY may also email me GRACE'S LETTER each month and PEPTICITY news. I can unsubscribe any time.</span>
+            </label>
+          <p class="pep-hooks-err" role="alert" data-err="send" hidden>That did not go through. Please try again.</p>
+          <button class="pep-hooks-btn" type="submit"><span class="pep-hooks-btn-word">SEND ME THE BRIEF</span><span class="pep-hooks-btn-ring" aria-hidden="true"></span><span class="pep-hooks-btn-done" aria-hidden="true"></span></button>
+          <p class="pep-hooks-fine">For adults. Sent by PEPTICITY, [FROM GRACE: legal business name], only to send what you asked for. Your details never go to ad platforms.</p>
+          <button class="pep-footer-link" type="button" data-sheet-open="privacy" aria-haspopup="dialog">READ THE PRIVACY PROMISE</button>
+        </div>
+        <div class="pep-hooks-step" data-step="done" hidden>
+          <p class="pep-hooks-done" tabindex="-1" data-step-head data-text="YOUR BRIEF IS READY."><span class="pep-hooks-face">YOUR BRIEF IS READY.</span></p>
+          <p class="pep-hooks-next">PEPTICITY will email the brief to you when it is ready.</p>
+          <p class="pep-hooks-next" data-preview-line hidden>Preview only: nothing was sent yet.</p>
+          <div class="pep-hooks-row">
+            <a class="pep-hooks-go" data-brief-link data-gate="preview" hidden href="../research-file/brief-athletes.pdf" target="_blank" rel="noopener"><span>OPEN THE BRIEF</span></a>
+            <button class="pep-hooks-alt" type="button" data-more-close><span>CLOSE</span></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</div>
+</body>
+</html>
