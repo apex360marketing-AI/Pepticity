@@ -1,0 +1,65 @@
+/* GRAND OPENING only: restore the approved PepticityBlack alphabet and chrome-blue optical surface. */
+#join .pep-hx-title {
+  isolation: isolate;
+  font-family: var(--pep-font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.85vw, 39px);
+  line-height: 1.15;
+  letter-spacing: .055em;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  max-width: 100%;
+}
+
+#join .pep-hx-title .pep-hero-3d-face {
+  font-family: inherit;
+  font-weight: inherit;
+  background-image:
+    linear-gradient(105deg, transparent 41%, rgba(239, 248, 255, .72) 50%, transparent 59%),
+    var(--pep-hero-chrome);
+  background-size: 300% 100%, 100% 100%;
+  background-position: 120% 0, 0 0;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .65)) drop-shadow(0 0 3px rgba(var(--pep-light-rgb), .2));
+  -webkit-text-stroke: .35px rgba(210, 230, 252, .42);
+  animation: pep-opening-chrome-sheen 12s cubic-bezier(.34, .02, .14, 1) infinite;
+}
+
+/* One very restrained icy outline passes over the letter contours, like the edge of the vial P.
+   The word itself never moves; a masked stroke only passes along it. */
+#join .pep-hx-title::after {
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .75px rgba(203, 230, 255, .84);
+  text-shadow: none;
+  filter: drop-shadow(0 0 2px rgba(var(--pep-light-rgb), .6));
+  -webkit-mask-image: linear-gradient(96deg, transparent 31%, #000 49%, transparent 67%);
+  mask-image: linear-gradient(96deg, transparent 31%, #000 49%, transparent 67%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 130% 0;
+  mask-position: 130% 0;
+  animation: pep-opening-edge-pass 12s cubic-bezier(.37, .01, .18, 1) infinite;
+}
+
+@keyframes pep-opening-chrome-sheen {
+  0%, 20% { background-position: 120% 0, 0 0; }
+  45%, 100% { background-position: -20% 0, 0 0; }
+}
+@keyframes pep-opening-edge-pass {
+  0%, 19% { -webkit-mask-position: 130% 0; mask-position: 130% 0; }
+  46%, 100% { -webkit-mask-position: -30% 0; mask-position: -30% 0; }
+}
+@media (max-width: 480px) {
+  #join .pep-hx-title { font-size: clamp(20px, 6vw, 26px); letter-spacing: .035em; }
+  #join .pep-hx-title::after { -webkit-text-stroke-width: .6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #join .pep-hx-title .pep-hero-3d-face { animation: none; }
+  #join .pep-hx-title::after { animation: none; -webkit-mask-image: none; mask-image: none; opacity: .22; }
+}

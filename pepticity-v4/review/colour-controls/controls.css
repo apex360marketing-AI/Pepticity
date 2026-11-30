@@ -1,0 +1,98 @@
+/* Isolated review concepts. These materials do not alter the approved homepage. */
+@font-face { font-family: "PepticityBlack"; src: url("../../assets/fonts/PepticityBlack.woff2") format("woff2"); font-display: swap; unicode-range: U+0020-0041, U+0043-007E; }
+:root {
+  --pep-black-0: #0b0b0c; --pep-black-1: #141416; --pep-plat-3: #b9bec5; --pep-plat-4: #e6e9ed;
+  --pep-light: #2a78ff; --pep-beam: #cfe6ff; --pep-light-rgb: 42, 120, 255;
+  --pep-font-display: "PepticityBlack", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --pep-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --pep-ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--pep-black-0); color: var(--pep-plat-4); font: 15px/1.6 var(--pep-font-ui); }
+[hidden] { display: none !important; }
+.review-ground { position: fixed; inset: 0; z-index: 0; isolation: isolate; pointer-events: none; background: radial-gradient(70% 44% at 50% -8%, #141416, transparent 70%), #0b0b0c; }
+.review-header, main { position: relative; z-index: 1; width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+.review-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 112px; }
+.review-brand { display: block; width: min(240px, 42vw); line-height: 0; filter: brightness(1.3) drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.review-brand img { width: 100%; height: auto; }
+.review-brand:focus-visible { outline: 1px solid var(--pep-beam); outline-offset: 8px; }
+html body .review-return { --pep-button-height: 44px; --pep-button-padding: 8px 15px; font-size: 12px !important; }
+.review-intro { max-width: 730px; margin: 42px 0 38px; }
+.review-kicker, .review-palette, .review-live, h1, h2, .concept-number, .concept-caption { font-family: var(--pep-font-display); font-weight: 400; }
+.review-kicker { color: var(--pep-beam); font-size: 11px; letter-spacing: .23em; }
+h1 { font-size: clamp(28px, 4.5vw, 47px); line-height: 1.22; letter-spacing: .055em; margin: 16px 0 22px; }
+h1, h2, .concept-number { background: var(--pep-button-lettering); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 0 #000); }
+.review-intro > p:not(.review-kicker):not(.review-palette):not(.review-live) { color: #b9bec5; max-width: 660px; }
+.review-intro strong { color: #e6e9ed; font-weight: 550; }
+.review-palette { margin-top: 24px; font-size: 11px; letter-spacing: .13em; color: var(--pep-beam); }
+.review-palette span { display: inline-block; padding: 0 7px; color: #6b7077; }
+.review-live { font-size: 11px; letter-spacing: .1em; min-height: 20px; color: #b9bec5; }
+.review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.concept { min-width: 0; padding: 25px 26px 20px; border: 1px solid rgba(207,230,255,.14); border-radius: 24px; background: linear-gradient(160deg, rgba(207,230,255,.045), rgba(207,230,255,.01)); box-shadow: inset 0 1px rgba(255,255,255,.04), 0 18px 30px rgba(0,0,0,.16); scroll-margin-top: 24px; }
+.concept-heading { display: flex; align-items: center; gap: 14px; }
+.concept-number { font-size: 12px; letter-spacing: .1em; opacity: .7; }
+h2 { font-size: 15px; line-height: 1.4; letter-spacing: .11em; margin: 0; }
+.concept-stage { min-height: 192px; display: flex; align-items: center; justify-content: center; }
+.concept > p { font-size: 14px; line-height: 1.6; color: #b9bec5; margin: 0 0 22px; min-height: 68px; }
+.concept-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 9px; letter-spacing: .1em; padding-top: 15px; border-top: 1px solid rgba(207,230,255,.11); color: #b9bec5; }
+.concept-caption span { color: #cfe6ff; }
+.review-footer { max-width: 800px; margin: 30px 0 60px; color: #b9bec5; font-size: 13px; }
+/* One continuous translucent housing for each set, not four floating swatches. */
+.colour-housing {
+  --glass-fill: rgba(207,230,255,.035); --glass-blur: 9px; --glass-rim: rgba(220,237,255,.34);
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, 44px); gap: 0;
+  padding: 6px 8px; border: 1px solid var(--glass-rim); border-radius: 30px;
+  background: linear-gradient(150deg, rgba(255,255,255,.11), transparent 38%, rgba(207,230,255,.022) 67%, rgba(231,243,255,.07)), var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(130%); backdrop-filter: blur(var(--glass-blur)) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 1px rgba(255,255,255,.08), 0 10px 16px rgba(0,0,0,.32);
+}
+.colour-housing::before { content: ""; position: absolute; inset: 2px; border-radius: inherit; border: 1px solid rgba(207,230,255,.07); pointer-events: none; }
+.colour-choice { --tone: 42,120,255; position: relative; appearance: none; display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; margin: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; color: #e6e9ed; -webkit-tap-highlight-color: transparent; }
+.colour-choice[data-tone="white"] { --tone: 242,249,255; }
+.colour-choice[data-tone="pink"] { --tone: 255,74,180; }
+.colour-choice[data-tone="chartreuse"] { --tone: 205,255,0; }
+.colour-lens { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(223,239,255,.16); border-radius: 50%; background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.015) 45%, rgba(10,14,20,.14)); box-shadow: inset 0 1px 1px rgba(255,255,255,.25), inset 0 -2px 4px rgba(0,0,0,.28); pointer-events: none; transition: border-color .25s ease, box-shadow .25s ease, transform .25s var(--pep-ease); }
+.colour-core { position: relative; display: block; width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--tone)); box-shadow: inset 0 1px 2px rgba(255,255,255,.85), 0 0 5px rgba(var(--tone),.54); }
+.colour-core::after { content: ""; position: absolute; left: 2px; top: 1px; width: 3px; height: 2px; border-radius: 50%; background: rgba(255,255,255,.75); }
+.colour-choice[aria-pressed="true"] .colour-lens { border-color: rgba(var(--tone),.75); box-shadow: inset 0 1px 1px rgba(255,255,255,.5), inset 0 0 8px rgba(var(--tone),.11), 0 0 5px rgba(var(--tone),.13); }
+.colour-choice[aria-pressed="true"]::after { content: ""; position: absolute; width: 7px; height: 2px; bottom: 2px; border-radius: 2px; background: #e6e9ed; box-shadow: 0 0 4px rgba(var(--tone),.5); }
+.colour-choice:focus-visible { outline: 1px solid var(--pep-beam); outline-offset: -2px; background: rgba(207,230,255,.065); }
+.colour-choice:active .colour-lens { transform: scale(.94); }
+@media (hover: hover) { .colour-choice:hover .colour-lens { transform: translateY(-1px); border-color: rgba(235,245,255,.66); } }
+/* 01: clear capsule, smallest lens and least frost. */
+.housing-lens { --glass-fill: rgba(207,230,255,.018); --glass-blur: 5px; }
+.housing-lens .colour-lens { width: 27px; height: 27px; }
+/* 02: broad rolled lip, softly divided frosted ribbon. */
+.housing-ribbon { --glass-fill: rgba(207,230,255,.065); --glass-blur: 14px; padding-inline: 10px; border-radius: 20px 30px 20px 30px; box-shadow: inset 0 3px 3px rgba(235,246,255,.17), inset 0 -3px 3px rgba(7,10,14,.35), 0 10px 18px rgba(0,0,0,.3); }
+.housing-ribbon .colour-choice:not(:last-child)::before { content: ""; position: absolute; width: 1px; height: 20px; right: 0; background: linear-gradient(transparent, rgba(207,230,255,.2), transparent); }
+.housing-ribbon .colour-lens { width: 33px; height: 29px; border-radius: 12px; border-color: transparent; background: linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,.01)); }
+.housing-ribbon .colour-choice[aria-pressed="true"] .colour-lens { border-color: rgba(var(--tone),.48); }
+/* 03: compact two-by-two object, rounded square wells. */
+.housing-atelier { grid-template-columns: repeat(2, 44px); padding: 8px; border-radius: 29px; --glass-fill: rgba(207,230,255,.04); --glass-blur: 12px; }
+.housing-atelier::before { inset: 4px; border-radius: 25px; }
+.housing-atelier .colour-lens { width: 31px; height: 31px; border-radius: 12px; }
+.housing-atelier .colour-choice[aria-pressed="true"]::after { bottom: 1px; }
+/* 04: lens facets carry the honeycomb; the single outer silhouette stays soft. */
+.housing-honey { padding: 8px 10px; border-radius: 23px 31px 23px 31px; --glass-fill: rgba(207,230,255,.03); }
+.housing-honey .colour-lens { width: 34px; height: 34px; border: 0; border-radius: 7px; clip-path: polygon(29% 3%,71% 3%,76% 6%,95% 43%,95% 57%,76% 94%,71% 97%,29% 97%,24% 94%,5% 57%,5% 43%,24% 6%); background: linear-gradient(160deg, rgba(239,249,255,.4), rgba(207,230,255,.07) 40%, rgba(157,178,202,.16) 70%, rgba(239,249,255,.24)); }
+.housing-honey .colour-lens::before { content: ""; position: absolute; inset: 1px; clip-path: inherit; border-radius: inherit; background: linear-gradient(150deg, rgba(207,230,255,.07), rgba(11,14,19,.76)); }
+.housing-honey .colour-choice[aria-pressed="true"] .colour-lens { background: linear-gradient(160deg, rgba(239,249,255,.6), rgba(var(--tone),.7) 55%, rgba(207,230,255,.22)); }
+.housing-honey .colour-core { z-index: 1; }
+/* 05: circular glass compact with an ambient-only whisper at its platinum rim. */
+.housing-halo { grid-template-columns: repeat(2, 44px); padding: 15px; border-radius: 50%; --glass-fill: rgba(207,230,255,.028); --glass-blur: 7px; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 4px rgba(0,0,0,.26), 0 0 0 3px rgba(207,230,255,.025), 0 10px 18px rgba(0,0,0,.3); }
+.housing-halo::before { inset: 5px; border-color: rgba(var(--pep-ambient-rgb),.16); }
+.housing-halo .colour-lens { width: 28px; height: 28px; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .colour-housing { background-color: rgba(20,24,31,.94); } }
+@media (max-width: 670px) {
+  .review-header, main { width: calc(100% - 32px); }
+  .review-header { min-height: 90px; gap: 16px; }
+  .review-brand { width: 180px; }
+  html body .review-return { --pep-button-padding: 8px 10px; max-width: 145px; font-size: 10px !important; }
+  .review-intro { margin-top: 28px; }
+  .review-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .concept { padding: 22px 20px 18px; }
+  .concept > p { min-height: 0; }
+  .concept-stage { min-height: 174px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .colour-choice:is(:hover,:active) .colour-lens { transform: none; } }
