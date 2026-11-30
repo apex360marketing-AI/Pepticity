@@ -207,6 +207,8 @@
         consent_sms: { given: false },
         created_at: now
       };
+      var news = form.querySelector('[data-consent="news"]');
+      if (news) { var nt = news.closest('label') && news.closest('label').querySelector('[data-consent-text]'); payload.consent_news = news.checked ? { given: true, text: nt ? nt.textContent.replace(/\s+/g, ' ').trim() : '', at: now } : { given: false }; }
       var interest = form.getAttribute('data-interest');
       if (interest) { payload.interest = interest; }          // H72 only, payload only: never analytics, the address or storage
 

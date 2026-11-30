@@ -33,6 +33,10 @@ html[data-pep-framed] body { display: none; }
 .pep-photo { position: relative; margin: 0 0 clamp(16px, 2.4vw, 26px); aspect-ratio: 16 / 9; overflow: hidden;
   clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
 .pep-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* owner, 30 Nov 2026: the glint is PLATINUM CHROME, never gold (wordmark and guide label) */
+.pep-header-brand::after { color: transparent; }   /* the browser link blue never shows */
+:root { --pep-gold-glint-stops: transparent 45%, rgba(207, 230, 255, .30) 48%, #f4f8fc 50%, rgba(196, 206, 218, .55) 51%, transparent 55%; }
+.pep-hooks-room .pep-hooks-glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; }
 </style>
 <script src="research-areas.js"></script>
 <script src="../assets/ground/pep-quilt.js" defer></script>
@@ -264,6 +268,7 @@ html[data-pep-framed] body { display: none; }
       <span class="pep-hooks-sill" aria-hidden="true"></span>
       <div class="pep-hooks-in">
         <div class="pep-hooks-copy">
+          <figure class="pep-photo" aria-hidden="true"><img src="../assets/photos/letter-1600.webp" srcset="../assets/photos/letter-900.webp 900w, ../assets/photos/letter-1600.webp 1600w" sizes="(max-width: 800px) 92vw, 46vw" width="1600" height="905" alt="" loading="lazy" decoding="async"></figure>
           <p class="pep-hooks-eyebrow">ONCE A MONTH</p>
           <h2 class="pep-chrome-head pep-hooks-head" id="pep-ra-letter-title" data-text="GRACE'S LETTER"><span class="pep-hooks-face">GRACE'S LETTER</span></h2>
           <p class="pep-hooks-lede">Once a month, Grace writes to the FOUNDERS RESERVE: what is new on the shelf and what is coming next.</p>
@@ -278,7 +283,11 @@ html[data-pep-framed] body { display: none; }
             </div>
             <label class="pep-hooks-consent">
               <span class="pep-hooks-tick"><input class="pep-hooks-check" type="checkbox" name="consent_email" data-consent="email" data-required aria-describedby="pep-ra-letter-consent-err"></span>
-              <span class="pep-hooks-consent-text" data-consent-text>Yes, PEPTICITY may email me GRACE'S LETTER each month and PEPTICITY news. I can unsubscribe any time.</span>
+              <span class="pep-hooks-consent-text" data-consent-text>Yes, PEPTICITY may email me GRACE'S LETTER each month. I can unsubscribe any time.</span>
+            </label>
+            <label class="pep-hooks-consent">
+              <span class="pep-hooks-tick"><input class="pep-hooks-check" type="checkbox" name="consent_news" data-consent="news"></span>
+              <span class="pep-hooks-consent-text" data-consent-text>Yes, PEPTICITY may also email me PEPTICITY news. I can unsubscribe any time.</span>
             </label>
             <p class="pep-hooks-err" id="pep-ra-letter-consent-err" role="alert" data-err="consent" hidden>Tick the box so we can send the letter.</p>
             <p class="pep-hooks-err" role="alert" data-err="send" hidden>That did not go through. Please try again.</p>
